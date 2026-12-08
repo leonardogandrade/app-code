@@ -10,3 +10,13 @@ services:
         - action: sync
           path: ./src
           target: /usr/src/src
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_db:/data/db
+    networks:
+      - private-network
+volumes:
+  mongo_db:
