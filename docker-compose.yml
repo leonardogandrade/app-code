@@ -1,0 +1,12 @@
+services:
+  app-code:
+    build: .
+    ports:
+      - "3333:3333"
+    environment:
+      PORT: "3333"
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /usr/src/src
